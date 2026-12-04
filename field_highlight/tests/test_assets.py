@@ -65,4 +65,4 @@ class TestFieldHighlightAssets(TransactionCase):
     def test_module_description_renders(self):
         module = self.env["ir.module.module"].search([("name", "=", "field_highlight")])
         self.assertTrue(module.description_html, "index.html must survive the HTML sanitizer")
-        self.assertIn("Field Highlight", module.description_html)
+        self.assertIn("Highlight Form Fields", module.description_html)
