@@ -1,13 +1,15 @@
 {
-    "name": "Field Highlight",
-    "summary": "Global UI enhancement providing clear field visibility and focus across all Odoo form views.",
+    "name": "Highlight Form Fields",
+    "summary": "Visible borders on every editable form field, with focus ring, required (mandatory) field marker and invalid field highlight. RTL and dark mode.",
     "description": """
-Makes every editable field of a form view visible at rest, with clear hover,
-focus, required (RTL aware) and invalid states, in light and dark mode.
-Pure SCSS: no Python models, no data, nothing to configure.
+Highlight Form Fields makes every editable field of an Odoo form view visible
+at rest: text, numbers, monetary, dates, many2one, tags, selection and HTML.
+Required (mandatory) fields get a marker, invalid fields turn red after a
+failed save, and the focused field gets a ring. Arabic / RTL and dark mode
+supported. Pure SCSS: no Python models, no data, nothing to configure.
 """,
-    "version": "19.0.1.0.0",
-    "category": "User Interface",
+    "version": "19.0.1.1.0",
+    "category": "Productivity",
     "author": "Abdelrahman Ashraf",
     "website": "https://www.linkedin.com/in/abdelrahman-ashraf-ahmed-ahmed/",
     "license": "LGPL-3",
