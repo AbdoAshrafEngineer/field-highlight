@@ -1,0 +1,137 @@
+// =============================================================================
+// Field Highlight — Odoo 19.0
+//
+// Odoo hides the border of form inputs until they are hovered. This module
+// gives every *editable* field of a form view a visible frame at rest, with
+// clear hover, focus, required and invalid states.
+//
+// Design rules:
+// - Everything is driven by `--fh-*` custom properties declared on
+//   `.o_form_view`, so a theme (or the dark bundle) only overrides variables.
+// - No `!important`: selectors are scoped one level above core rules, so core
+//   states (invalid background, readonly) keep working.
+// - RTL: the required marker is written as a *physical* `border-left`, on
+//   purpose. Odoo builds its RTL bundle (Arabic, Hebrew, Persian) with
+//   rtlcss, which flips it to `border-right` for every field. Logical
+//   properties would follow each element's own direction instead, and core
+//   keeps numbers, phones, emails and URLs LTR inside an RTL UI, so the
+//   marker would jump sides from one field to the next.
+// - Applies on every screen size: Odoo 19 has no mobile field boxes of its
+//   own, so phones get the same frames as desktop.
+// - Fields rendered inside list/kanban renderers (one2many, many2many lists)
+//   are left untouched to keep rows compact.
+// =============================================================================
+
+.o_form_view {
+    --fh-border-width: 3px;
+    --fh-radius: 8px;
+    --fh-padding-y: 6px;
+    --fh-padding-x: 10px;
+    --fh-border-color: rgba(148, 163, 184, 0.51);
+    --fh-hover-color: #3b82f6;
+    --fh-focus-color: #2563eb;
+    --fh-ring-width: 4px;
+    --fh-ring-color: rgba(59, 130, 246, 0.15);
+    --fh-required-width: 5px;
+    --fh-required-color: var(--fh-focus-color);
+    --fh-invalid-color: var(--danger, #d44c59);
+    --fh-check-border-width: 2px;
+}
+
+// Editable field widgets of the form itself (not readonly, not in x2many rows).
+$fh-field: ".o_field_widget:not(.o_readonly_modifier):not(:is(.o_list_renderer, .o_kanban_renderer) .o_field_widget)";
+
+@mixin fh-frame {
+    border: var(--fh-border-width) solid var(--fh-border-color);
+    border-radius: var(--fh-radius);
+    padding: var(--fh-padding-y) var(--fh-padding-x);
+    box-shadow: none;
+    outline: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+}
+
+@mixin fh-unframe {
+    &,
+    &:hover,
+    &:focus,
+    &:focus-within {
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+}
+
+.o_form_view {
+    // --- 1. Frames -------------------------------------------------------
+    // Every top-level input of a field (char, number, text, email, phone,
+    // url, many2one, many2many tags container, date/datetime, ...) plus the
+    // monetary wrapper, which holds the symbol and the input side by side.
+    #{$fh-field} .o_input,
+    #{$fh-field}.o_field_monetary > .d-inline-flex {
+        @include fh-frame;
+    }
+
+    // Inputs nested in another .o_input (e.g. the autocomplete inside the
+    // many2many tags container) and the inner parts of the monetary field
+    // are already inside a frame.
+    #{$fh-field} .o_input .o_input,
+    #{$fh-field}.o_field_monetary .o_input {
+        @include fh-unframe;
+    }
+
+    // --- 2. Hover / focus ------------------------------------------------
+    #{$fh-field} .o_input:not(.o_input .o_input):hover:not(:focus-within),
+    #{$fh-field}.o_field_monetary > .d-inline-flex:hover:not(:focus-within) {
+        border-color: var(--fh-hover-color);
+    }
+
+    // :focus-within also covers wrappers (monetary, tags) whose inner
+    // input holds the actual focus.
+    #{$fh-field} .o_input:not(.o_input .o_input):focus-within,
+    #{$fh-field}.o_field_monetary > .d-inline-flex:focus-within {
+        border-color: var(--fh-focus-color);
+        box-shadow: 0 0 0 var(--fh-ring-width) var(--fh-ring-color);
+    }
+
+    // --- 3. Required marker (left; rtlcss turns it into right in RTL) ----
+    #{$fh-field}.o_required_modifier .o_input:not(.o_input .o_input),
+    #{$fh-field}.o_required_modifier.o_field_monetary > .d-inline-flex {
+        border-left-width: var(--fh-required-width);
+        border-left-color: var(--fh-required-color);
+    }
+
+    // --- 4. Invalid (after a failed save), unless being edited -----------
+    #{$fh-field}.o_field_invalid .o_input:not(.o_input .o_input):not(:focus-within),
+    #{$fh-field}.o_field_invalid.o_field_monetary > .d-inline-flex:not(:focus-within) {
+        border-color: var(--fh-invalid-color);
+    }
+
+    // --- 5. HTML field editor --------------------------------------------
+    #{$fh-field}.o_field_html .odoo-editor-editable {
+        @include fh-frame;
+
+        &:focus-within {
+            border-color: var(--fh-focus-color);
+            box-shadow: 0 0 0 var(--fh-ring-width) var(--fh-ring-color);
+        }
+    }
+
+    // --- 6. Checkboxes and radios ----------------------------------------
+    #{$fh-field} .form-check-input {
+        border: var(--fh-check-border-width) solid var(--fh-border-color);
+
+        &:checked {
+            background-color: var(--fh-hover-color);
+            border-color: var(--fh-hover-color);
+        }
+
+        &:focus {
+            border-color: var(--fh-focus-color);
+            box-shadow: 0 0 0 calc(var(--fh-ring-width) - 1px) var(--fh-ring-color);
+        }
+    }
+}
