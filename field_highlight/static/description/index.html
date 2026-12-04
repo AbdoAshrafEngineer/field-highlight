@@ -1,51 +1,237 @@
-<section class="oe_container" style="padding: 40px 20px; text-align: center;">
-    <div class="oe_row">
-        <h2 style="color: #6B2D5C; font-size: 32px; font-weight: 600; margin-bottom: 16px;">
-            Field Highlight
-        </h2>
-        <p style="font-size: 18px; color: #444; max-width: 720px; margin: 0 auto 24px; line-height: 1.6;">
-            Every editable field in Odoo form views gets a clear frame at rest,
-            so users see at a glance where to type.
-        </p>
-        <ul style="display: inline-block; text-align: start; font-size: 16px; color: #444; line-height: 1.8; margin: 0 auto;">
-            <li>Visible frame on every editable field: text, numbers, monetary, dates, many2one, tags, HTML</li>
-            <li>Blue hover and focus ring, including wrappers such as monetary and tags fields</li>
-            <li>Required fields marked on the starting side: left in English, right in Arabic (RTL)</li>
-            <li>Invalid fields turn red after a failed save</li>
-            <li>Light and dark color schemes</li>
-            <li>Leaves readonly fields, one2many / many2many rows and Odoo's mobile field boxes untouched</li>
-            <li>Pure SCSS: no Python models, no configuration</li>
-        </ul>
+<!--
+    Odoo Apps Store page. Store rules: Bootstrap 4 classes only, inline styles
+    limited to color / font-* / margin-* / padding-* / border-*, no <style>,
+    no JavaScript, no external links except mailto / YouTube.
+-->
+
+<!-- ============================== HERO ============================== -->
+<section class="container" style="padding-top: 48px; padding-bottom: 24px;">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10 text-center">
+            <img src="icon.png" alt="Field Highlight icon" width="96" height="96"
+                 class="rounded shadow-sm" style="margin-bottom: 20px;"/>
+            <h1 class="display-4" style="color: #0f172a; font-weight: 700; margin-bottom: 12px;">
+                Field <span style="color: #2563eb;">Highlight</span>
+            </h1>
+            <p class="lead" style="color: #475569; font-size: 21px; margin-bottom: 20px;">
+                Every editable field in Odoo forms, visible at a glance.
+                No more hunting for where to type.
+            </p>
+            <div style="margin-bottom: 32px;">
+                <span class="badge badge-pill rounded-pill badge-primary text-bg-primary" style="font-size: 14px; padding: 8px 14px; margin: 4px;">Odoo 20.0</span>
+                <span class="badge badge-pill rounded-pill badge-light text-bg-light border" style="font-size: 14px; padding: 8px 14px; margin: 4px; color: #1e3a8a;">Community &amp; Enterprise</span>
+                <span class="badge badge-pill rounded-pill badge-light text-bg-light border" style="font-size: 14px; padding: 8px 14px; margin: 4px; color: #1e3a8a;">Arabic / RTL ready</span>
+                <span class="badge badge-pill rounded-pill badge-light text-bg-light border" style="font-size: 14px; padding: 8px 14px; margin: 4px; color: #1e3a8a;">Zero configuration</span>
+                <span class="badge badge-pill rounded-pill badge-light text-bg-light border" style="font-size: 14px; padding: 8px 14px; margin: 4px; color: #1e3a8a;">Free &middot; LGPL-3</span>
+            </div>
+        </div>
+        <div class="col-12 col-lg-10">
+            <img src="banner.png" alt="Field Highlight: before and after" class="img-fluid rounded shadow border"/>
+        </div>
     </div>
 </section>
 
-<section class="oe_container" style="background: linear-gradient(135deg, #f8f5f9 0%, #f0e9f2 100%); padding: 60px 20px; text-align: center; border-radius: 15px;">
-    <div class="oe_row">
-        <h1 style="color: #6B2D5C; font-size: 36px; font-weight: 600; margin-bottom: 16px;">
-            Contact &amp; Support
-        </h1>
+<!-- ========================= BEFORE / AFTER ========================= -->
+<section class="container" style="padding-top: 48px; padding-bottom: 24px;">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 text-center" style="margin-bottom: 32px;">
+            <h2 style="color: #0f172a; font-weight: 700; margin-bottom: 12px;">See the difference</h2>
+            <p style="color: #475569; font-size: 17px; margin-bottom: 0;">
+                Standard Odoo hides input borders until you hover them, so an empty
+                form looks like plain text. Field Highlight frames every editable
+                field, so users spot required and empty fields instantly.
+            </p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-md-6" style="margin-bottom: 24px;">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body" style="padding: 16px;">
+                    <span class="badge badge-pill rounded-pill badge-secondary text-bg-secondary" style="font-size: 13px; padding: 6px 12px; margin-bottom: 12px;">BEFORE &middot; Standard Odoo 20</span>
+                    <img src="screenshot_before.png" alt="Standard Odoo 20 contact form" class="img-fluid rounded border"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6" style="margin-bottom: 24px;">
+            <div class="card h-100 border-0 shadow">
+                <div class="card-body" style="padding: 16px;">
+                    <span class="badge badge-pill rounded-pill badge-primary text-bg-primary" style="font-size: 13px; padding: 6px 12px; margin-bottom: 12px;">AFTER &middot; With Field Highlight</span>
+                    <img src="screenshot_after.png" alt="Contact form with Field Highlight" class="img-fluid rounded border"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-        <p style="font-size: 18px; color: #444; max-width: 600px; margin: 0 auto 40px; line-height: 1.6;">
-            Professional Odoo implementation, custom development,<br>
-            and expert technical consulting.
-        </p>
+<!-- ============================ FEATURES ============================ -->
+<section class="bg-light" style="padding-top: 56px; padding-bottom: 32px; margin-top: 24px;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8 text-center" style="margin-bottom: 32px;">
+                <h2 style="color: #0f172a; font-weight: 700; margin-bottom: 12px;">Everything a user needs to see</h2>
+                <p style="color: #475569; font-size: 17px; margin-bottom: 0;">Clear, consistent states on every field type, in every form view.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-sm-6 col-lg-4" style="margin-bottom: 24px;">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body" style="padding: 24px;">
+                        <h5 style="color: #2563eb; font-weight: 700; margin-bottom: 8px;">Visible frames</h5>
+                        <p style="color: #475569; margin-bottom: 0;">Text, numbers, monetary, dates, many2one, tags, selection, email, URL and HTML fields all get a clear frame at rest.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4" style="margin-bottom: 24px;">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body" style="padding: 24px;">
+                        <h5 style="color: #2563eb; font-weight: 700; margin-bottom: 8px;">Hover &amp; focus</h5>
+                        <p style="color: #475569; margin-bottom: 0;">Blue on hover and a soft focus ring while typing, including composite fields such as monetary amounts and tags.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4" style="margin-bottom: 24px;">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body" style="padding: 24px;">
+                        <h5 style="color: #2563eb; font-weight: 700; margin-bottom: 8px;">Required marker</h5>
+                        <p style="color: #475569; margin-bottom: 0;">A bold accent on the starting edge of required fields, so users know what must be filled before saving.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4" style="margin-bottom: 24px;">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body" style="padding: 24px;">
+                        <h5 style="color: #dc2626; font-weight: 700; margin-bottom: 8px;">Invalid in red</h5>
+                        <p style="color: #475569; margin-bottom: 0;">After a failed save, missing fields turn red and keep Odoo's own error background.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4" style="margin-bottom: 24px;">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body" style="padding: 24px;">
+                        <h5 style="color: #2563eb; font-weight: 700; margin-bottom: 8px;">Arabic &amp; RTL</h5>
+                        <p style="color: #475569; margin-bottom: 0;">In Arabic, Hebrew or Persian the required marker moves to the right, consistently on every field.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4" style="margin-bottom: 24px;">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body" style="padding: 24px;">
+                        <h5 style="color: #2563eb; font-weight: 700; margin-bottom: 8px;">Light, dark &amp; mobile</h5>
+                        <p style="color: #475569; margin-bottom: 0;">A dedicated dark palette, and on phones it blends with Odoo's own field boxes instead of doubling borders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-        <div style="display: block; margin: 0 auto;">
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/abdelrahman-ashraf-ahmed-ahmed/"
-               target="_blank"
-               style="display: inline-flex; align-items: center; justify-content: center; padding: 15px 35px; border-radius: 10px; text-decoration: none; font-size: 18px; font-weight: 600; color: #ffffff; margin: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); background-color: #0077b5;">
-                <i class="fa fa-linkedin" style="margin-right: 10px; font-size: 24px;"></i>
-                LinkedIn
+<!-- ============================== STATES ============================= -->
+<section class="container" style="padding-top: 56px; padding-bottom: 24px;">
+    <div class="row align-items-center">
+        <div class="col-12 col-lg-7" style="margin-bottom: 24px;">
+            <img src="screenshot_states.png" alt="Invalid, focused and hovered fields" class="img-fluid rounded shadow border"/>
+        </div>
+        <div class="col-12 col-lg-5" style="margin-bottom: 24px;">
+            <h2 style="color: #0f172a; font-weight: 700; margin-bottom: 16px;">Every state, at a glance</h2>
+            <ul class="list-unstyled" style="color: #475569; font-size: 17px; margin-bottom: 0;">
+                <li style="margin-bottom: 12px;"><strong style="color: #dc2626;">Red</strong> &mdash; a required field was left empty when saving.</li>
+                <li style="margin-bottom: 12px;"><strong style="color: #2563eb;">Blue with a ring</strong> &mdash; the field you are typing in.</li>
+                <li style="margin-bottom: 12px;"><strong style="color: #3b82f6;">Light blue</strong> &mdash; the field under the mouse.</li>
+                <li style="margin-bottom: 0;"><strong style="color: #64748b;">Grey</strong> &mdash; every other editable field, at rest.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- =============================== RTL =============================== -->
+<section class="container" style="padding-top: 32px; padding-bottom: 24px;">
+    <div class="row align-items-center">
+        <div class="col-12 col-lg-7 order-lg-2" style="margin-bottom: 24px;">
+            <img src="screenshot_rtl.png" alt="Field Highlight in Arabic (RTL)" class="img-fluid rounded shadow border"/>
+        </div>
+        <div class="col-12 col-lg-5 order-lg-1" style="margin-bottom: 24px;">
+            <h2 style="color: #0f172a; font-weight: 700; margin-bottom: 16px;">Built for Arabic interfaces</h2>
+            <p style="color: #475569; font-size: 17px;">
+                Designed and tested with Arabic users in mind. The required marker
+                follows the interface direction, so it sits on the right for every
+                field, including numbers, phone numbers and emails that stay
+                left-to-right inside an Arabic screen.
+            </p>
+            <p style="color: #475569; font-size: 17px; margin-bottom: 0;">
+                Ideal for Saudi, Gulf and Middle-East implementations.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== MOBILE ============================= -->
+<section class="container" style="padding-top: 32px; padding-bottom: 24px;">
+    <div class="row align-items-center justify-content-center">
+        <div class="col-8 col-sm-6 col-md-4 col-lg-3 text-center" style="margin-bottom: 24px;">
+            <img src="screenshot_mobile.png" alt="Field Highlight on a phone" class="img-fluid rounded shadow border"/>
+        </div>
+        <div class="col-12 col-md-8 col-lg-6" style="margin-bottom: 24px;">
+            <h2 style="color: #0f172a; font-weight: 700; margin-bottom: 16px;">Mobile friendly</h2>
+            <p style="color: #475569; font-size: 17px; margin-bottom: 0;">
+                On small screens Odoo 20 already wraps fields in boxes. Field Highlight
+                adopts its colors there instead of adding a second border, so forms
+                stay clean on phones and tablets.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ======================= COMPATIBILITY & SETUP ===================== -->
+<section class="bg-light" style="padding-top: 56px; padding-bottom: 40px; margin-top: 24px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-6" style="margin-bottom: 24px;">
+                <h3 style="color: #0f172a; font-weight: 700; margin-bottom: 16px;">Compatibility</h3>
+                <div class="table-responsive">
+                    <table class="table table-sm bg-white border" style="margin-bottom: 0;">
+                        <tbody style="color: #334155;">
+                            <tr><th style="padding: 10px 12px;">Odoo version</th><td style="padding: 10px 12px;">20.0</td></tr>
+                            <tr><th style="padding: 10px 12px;">Editions</th><td style="padding: 10px 12px;">Community and Enterprise</td></tr>
+                            <tr><th style="padding: 10px 12px;">Hosting</th><td style="padding: 10px 12px;">Odoo.sh and on-premise</td></tr>
+                            <tr><th style="padding: 10px 12px;">Depends on</th><td style="padding: 10px 12px;">web (core) only</td></tr>
+                            <tr><th style="padding: 10px 12px;">Data &amp; models</th><td style="padding: 10px 12px;">None &mdash; styling only, safe to uninstall</td></tr>
+                            <tr><th style="padding: 10px 12px;">Quality</th><td style="padding: 10px 12px;">Automated browser tests (LTR, RTL, dark, mobile)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6" style="margin-bottom: 24px;">
+                <h3 style="color: #0f172a; font-weight: 700; margin-bottom: 16px;">Installation</h3>
+                <ol class="list-group" style="margin-bottom: 16px;">
+                    <li class="list-group-item" style="color: #334155; padding: 14px 16px;"><strong style="color: #2563eb;">1.</strong> Add the module to your addons path (or your Odoo.sh repository).</li>
+                    <li class="list-group-item" style="color: #334155; padding: 14px 16px;"><strong style="color: #2563eb;">2.</strong> Apps &rarr; Update Apps List &rarr; install <strong>Field Highlight</strong>.</li>
+                    <li class="list-group-item" style="color: #334155; padding: 14px 16px;"><strong style="color: #2563eb;">3.</strong> Refresh the browser. Every form is highlighted, nothing to configure.</li>
+                </ol>
+                <p class="small" style="color: #64748b; margin-bottom: 0;">
+                    Arabic / RTL on-premise: Odoo needs <code>rtlcss</code> on the server
+                    (<code>npm install -g rtlcss</code>), as for any right-to-left language.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================== SUPPORT ============================ -->
+<section class="container text-center" style="padding-top: 56px; padding-bottom: 56px;">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <h2 style="color: #0f172a; font-weight: 700; margin-bottom: 12px;">Need help or a custom touch?</h2>
+            <p style="color: #475569; font-size: 17px; margin-bottom: 24px;">
+                Professional Odoo implementation, custom development and technical
+                consulting by Abdelrahman Ashraf, Odoo technical-functional consultant.
+            </p>
+            <a href="mailto:abdelrahman.ashraf.engineer@gmail.com?subject=Field%20Highlight%20support"
+               class="btn btn-primary btn-lg" style="padding: 12px 32px; font-weight: 600;">
+                Contact support
             </a>
-
-            <!-- WhatsApp -->
-            <a href="https://wa.me/201003943683"
-               target="_blank"
-               style="display: inline-flex; align-items: center; justify-content: center; padding: 15px 35px; border-radius: 10px; text-decoration: none; font-size: 18px; font-weight: 600; color: #ffffff; margin: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); background-color: #25D366;">
-                <i class="fa fa-whatsapp" style="margin-right: 10px; font-size: 24px;"></i>
-                WhatsApp
-            </a>
+            <p class="small" style="color: #64748b; margin-top: 16px; margin-bottom: 0;">
+                abdelrahman.ashraf.engineer@gmail.com
+            </p>
         </div>
     </div>
 </section>

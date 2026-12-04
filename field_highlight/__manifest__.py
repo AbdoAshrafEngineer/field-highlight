@@ -23,7 +23,16 @@ Pure SCSS: no Python models, no data, nothing to configure.
             "field_highlight/static/tests/tours/**/*",
         ],
     },
-    "images": ["static/description/icon.png"],
+    "support": "abdelrahman.ashraf.engineer@gmail.com",
+    # First image is the App Store cover; the others are used on the page.
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_before.png",
+        "static/description/screenshot_after.png",
+        "static/description/screenshot_states.png",
+        "static/description/screenshot_rtl.png",
+        "static/description/screenshot_mobile.png",
+    ],
     "installable": True,
     "application": False,
     "price": 0,
