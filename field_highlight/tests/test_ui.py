@@ -54,6 +54,8 @@ class FieldHighlightTourCase(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Tours assume an English (LTR) admin; RTL is switched on per test.
+        cls.env.ref("base.user_admin").lang = "en_US"
         cls.env["res.partner.category"].create({"name": "FH Tag"})
         # A default value makes the readonly field render (empty ones are hidden).
         cls.partner_action = cls._form_action("res.partner", PARTNER_FORM, {"default_ref": "FH-REF-001"})
